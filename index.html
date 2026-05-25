@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SleepCalc 🌙 Sleep Cycle Calculator</title>
+  <meta name="description" content="Find the perfect time to sleep or wake up based on 90-minute REM sleep cycles. Dreamy, science-backed sleep calculator.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Stars background -->
+  <div class="stars" id="stars"></div>
+  <div class="shooting-stars">
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+  </div>
+
+  <!-- Moon -->
+  <div class="moon" id="moon">
+    <div class="moon-crater moon-crater-1"></div>
+    <div class="moon-crater moon-crater-2"></div>
+    <div class="moon-crater moon-crater-3"></div>
+    <div class="moon-glow"></div>
+  </div>
+
+  <main class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="title">
+        <span class="title-icon">🌙</span>
+        SleepCalc
+      </h1>
+      <p class="subtitle">Your bedtime companion for perfect rest</p>
+      <div class="moon-phase" id="moonPhase">
+        <span class="moon-phase-icon" id="moonPhaseIcon">🌑</span>
+        <span class="moon-phase-text" id="moonPhaseText">New Moon</span>
+      </div>
+    </header>
+
+    <!-- Mode Toggle -->
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="modeWakeUp" data-mode="wakeUp">
+        <span class="mode-icon">⏰</span>
+        <span class="mode-label">I want to wake up at...</span>
+      </button>
+      <button class="mode-btn" id="modeSleepNow" data-mode="sleepNow">
+        <span class="mode-icon">😴</span>
+        <span class="mode-label">I'm going to sleep now</span>
+      </button>
+    </div>
+
+    <!-- Time Picker (Wake Up mode) -->
+    <div class="time-picker-section" id="wakeUpSection">
+      <p class="section-label">I want to wake up at:</p>
+      <div class="time-picker">
+        <div class="time-input-group">
+          <button class="time-arrow" id="hourUp" aria-label="Increase hour">▲</button>
+          <input type="number" id="hourInput" class="time-input" min="1" max="12" value="7" aria-label="Hour">
+          <button class="time-arrow" id="hourDown" aria-label="Decrease hour">▼</button>
+        </div>
+        <span class="time-separator">:</span>
+        <div class="time-input-group">
+          <button class="time-arrow" id="minUp" aria-label="Increase minutes">▲</button>
+          <input type="number" id="minInput" class="time-input" min="0" max="59" value="0" aria-label="Minutes">
+          <button class="time-arrow" id="minDown" aria-label="Decrease minutes">▼</button>
+        </div>
+        <div class="ampm-toggle">
+          <button class="ampm-btn active" id="amBtn" data-ampm="AM">AM</button>
+          <button class="ampm-btn" id="pmBtn" data-ampm="PM">PM</button>
+        </div>
+      </div>
+      <button class="calculate-btn" id="calculateBtn">
+        <span>✨</span> Calculate Sleep Times
+      </button>
+    </div>
+
+    <!-- Sleep Now mode -->
+    <div class="time-picker-section hidden" id="sleepNowSection">
+      <p class="section-label">Going to sleep now...</p>
+      <div class="sleep-now-display">
+        <div class="current-time" id="currentTime">--:--</div>
+        <p class="sleep-now-note">We'll calculate your optimal wake times</p>
+      </div>
+      <button class="calculate-btn" id="calculateNowBtn">
+        <span>✨</span> Show Wake-Up Times
+      </button>
+    </div>
+
+    <!-- Results -->
+    <section class="results hidden" id="results">
+      <h2 class="results-title" id="resultsTitle">Recommended Sleep Times</h2>
+      <div class="results-grid" id="resultsGrid"></div>
+      <div class="results-note">
+        <span class="info-icon">💡</span>
+        <span id="resultsNote">Try to fall asleep at one of these times for the best rest.</span>
+      </div>
+    </section>
+
+    <!-- Sleep Tip -->
+    <section class="sleep-tip" id="sleepTip">
+      <h3 class="tip-title">💤 Today's Sleep Tip</h3>
+      <p class="tip-text" id="tipText">Loading tip...</p>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section">
+      <h3 class="info-title">🧬 Why 90-Minute Cycles?</h3>
+      <div class="info-content">
+        <p>
+          Your sleep follows a predictable pattern called <strong>sleep cycles</strong>. Each cycle lasts
+          approximately <strong>90 minutes</strong> and moves through stages of light sleep, deep sleep,
+          and REM (rapid eye movement) sleep.
+        </p>
+        <div class="info-stages">
+          <div class="stage">
+            <span class="stage-num">1</span>
+            <span class="stage-name">Light Sleep</span>
+            <span class="stage-desc">You drift in and out, easily awakened</span>
+          </div>
+          <div class="stage">
+            <span class="stage-num">2</span>
+            <span class="stage-name">Deep Sleep</span>
+            <span class="stage-desc">Body repairs, immune system strengthens</span>
+          </div>
+          <div class="stage">
+            <span class="stage-num">3</span>
+            <span class="stage-name">REM Sleep</span>
+            <span class="stage-desc">Dreams happen, memories consolidate</span>
+          </div>
+        </div>
+        <p>
+          Waking up <em>between</em> cycles — rather than in the middle of one — is the key to feeling
+          refreshed. That's why SleepCalc uses the 90-minute rhythm, plus an average of
+          <strong>14 minutes to fall asleep</strong>, to find your ideal wake-up or bedtime.
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Made with 💜 for better sleep</p>
+      <p class="footer-disclaimer">This calculator is for informational purposes. Consult a sleep specialist for medical advice.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
